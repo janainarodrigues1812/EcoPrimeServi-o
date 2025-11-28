@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> EcoPrime Serviços- Coleta Seletiva Inteligente</title>
+    <style>
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --text: #333;
+            --light: #f5f5f5;
+            --white: #ffffff;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e68900;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 180px 0 100px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Funcionalidades */
+        .features {
+            background-color: var(--light);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Como Funciona */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -10px;
+            width: 50%;
+            height: 2px;
+            background-color: var(--primary-light);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        /* Depoimentos */
+        .testimonials {
+            background-color: var(--light);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+        
+        /* Equipe */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+        }
+        
+        .team-member {
+            text-align: center;
+        }
+        
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 0 auto 20px;
+            overflow: hidden;
+        }
+        
+        .member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* CTA */
+        .cta {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cta h2 {
+            color: var(--white);
+        }
+        
+        .cta h2:after {
+            background-color: var(--white);
+        }
+        
+        .cta-form {
+            max-width: 500px;
+            margin: 30px auto 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--text);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            color: var(--primary-light);
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--white);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .step {
+                min-width: 100%;
+                margin-bottom: 40px;
+            }
+            
+            .step:not(:last-child):after {
+                display: none;
+            }
+          /* Estilos CSS */
+        .container {
+            display: flex; /* Ativa o layout flexbox para os filhos */
+            justify-content: space-around; /* Distribui o espaço entre as caixas */
+            align-items: center; /* Alinha verticalmente ao centro */
+            height: 200px; /* Altura de exemplo para o container */
+            border: 2px solid #333;
+            padding: 10px;
+        }
+
+        .caixa {
+            width: 45%; /* Largura das caixas (ajuste conforme necessário) */
+            padding: 20px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            text-align: center;
+            box-sizing: border-box; /* Garante que padding e borda sejam incluídos na largura total */
+        }
+        
+        .caixa1 {
+            background-color: lightblue;
+        }
+
+        .caixa2 {
+            background-color: lightgreen;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">♻️</div>
+                <div class="logo-text">EcoPrime Serviços</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#destaque">Início</a></li>
+                    <li><a href="#funcionalidades">Funcionalidades</a></li>
+                    <li><a href="#como-funciona">Como Funciona</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#equipe">Quem Somos</a></li>
+                    <li><a href="#cta" class="btn">Cadastre-se</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Seção de Destaque / Hero -->
+    <section class="hero" id="destaque">
+        <div class="container">
+            <h1>Transforme a Coleta Seletiva na Sua Cidade</h1>
+            <p>Nosso sistema inteligente conecta cidadãos, cooperativas e empresas para tornar a reciclagem mais eficiente, acessível e recompensadora.</p>
+            <a href="#cta" class="btn btn-secondary">Quero Participar</a>
+        </div>
+    </section>
+     <!-- Seção de Destaque / Hero -->
+    <!-- Funcionalidades / Recursos -->
+    <section class="features" id="funcionalidades">
+        <div class="container">
+            <h2> ONU - 17 ODS</h2>
+
+            <div style="text-align: center;">
+<a href="https://brasil.un.org/pt-br">
+  <img src="onu.png" alt="Descrição da imagem">
+  </a>
+</div>
+<br>
+ <div style="text-align: center;">
+    <a href="https://brasil.un.org/pt-br/sdgs/3">
+    <img src="imagesONU3.png" alt="Descrição do ícone" width="150" height="150" >
+    <a href="https://brasil.un.org/pt-br/sdgs/11" width="150" height="150">
+    <img src="ods11.jpg" alt="Descrição do ícone" width="150" height="150">
+    <a href="https://brasil.un.org/pt-br/sdgs/12" width="150" height="150">
+    <img src="ONU12.png" alt="Descrição do ícone" width="150" height="150">
+    <a href="https://brasil.un.org/pt-br/sdgs/13" width="150" height="150">
+    <img src="ONU13.jpg" alt="Descrição do ícone" width="150" height="150">
+</a>
+             <br>
+             <br>
+             <br>
+             <br>
+             <br>
+            <h2>Ferramentas para o Desenvolvimento do Projeto.</h2>
+             <h2>LEAN CANVAS</h2> 
+             <div style="text-align: center;">
+             <img src="image.png" alt="Descrição da imagem">
+             </div>
+
+               <br>
+            <br>
+            <br>
+             <h2>Business Model Cavans</h2> 
+             <div style="text-align: center;">
+             <img src="business.jpeg" alt="Descrição da imagem">
+             </div>
+
+        <div class="container">
+            <br>
+            <br>
+            <br>
+            <br>
+            <h2>Recursos do Sistema</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Mapa de Pontos de Coleta</h3>
+                    <p>Encontre os pontos de coleta mais próximos de você com facilidade através do nosso mapa interativo.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Agendamento de Coleta</h3>
+                    <p>Agende a coleta seletiva na sua residência ou empresa com apenas alguns cliques.</p>
+                </div>
+               
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Relatórios de Impacto</h3>
+                    <p>Acompanhe o impacto ambiental positivo que você está gerando com suas ações.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section id="como-funciona">
+        <div class="container">
+            <h2>Como Funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Cadastre-se</h3>
+                    <p>Crie sua conta gratuitamente em nossa plataforma.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Separe os Materiais</h3>
+                    <p>Separe corretamente os resíduos recicláveis em sua casa ou empresa.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Agende a Coleta</h3>
+                    <p>Use nosso aplicativo para agendar a coleta no local e horário desejados.</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="testimonials" id="depoimentos">
+        <div class="container">
+            <h2>O Que Dizem Nossos Usuários</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Desde que comecei a usar o EcoPrime Serviços, minha família se tornou muito mais consciente sobre reciclagem. As recompensas são um incentivo extra!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <h4>Mariana Silva</h4>
+                            <p>Usuária há 6 meses</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Como dono de um pequeno restaurante, o sistema de coleta agendada facilitou muito nosso processo de descarte correto de resíduos."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">C</div>
+                        <div>
+                            <h4>Carlos Mendonça</h4>
+                            <p>Parceiro comercial</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"A plataforma nos ajudou a organizar melhor nossa cooperativa e aumentar nossa produtividade em 40%. Recomendo para todos!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div>
+                            <h4>Ana Costa</h4>
+                            <p>Coordenadora de cooperativa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quem Somos / Equipe -->
+    <section id="equipe">
+        <div class="container">
+            <h2>Nossa Equipe</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-photo">
+                        <!-- Imagem fictícia - em um caso real, substituir por foto real -->
+                        <div style="width:100%;height:100%;background-color:#4caf50;display:flex;align-items:center;justify-content:center;color:white;font-size:3rem;">JR</div>
+                    </div>
+                    <h3>Janaina Rodrigues</h3>
+                    <p>Fundador & CEO</p>
+                
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">
+                        <div style="width:100%;height:100%;background-color:#2196f3;display:flex;align-items:center;justify-content:center;color:white;font-size:3rem;">DS</div>
+                    </div>
+                    <h3>Daniela Silva</h3>
+                    <p>Desenvolvedora Front End</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">
+                        <div style="width:100%;height:100%;background-color:#ff9800;display:flex;align-items:center;justify-content:center;color:white;font-size:3rem;">FC</div>
+                    </div>
+                    <h3>Felipe Coelho</h3>
+                    <p>Diretor de Operações</p>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <h2>Arquitetura e as Tecnologias.</h2>
+    
+
+    
+    <title>Caixas Lado a Lado</title>
+    <style>
+      
+    </style>
+</head>
+<body>
+
+
+    <!-- O container envolve as duas caixas -->
+    <div class="container">
+        <div class="caixa caixa1">
+            <h2>HTML</h2>
+        </div>
+        <div class="caixa caixa2">
+            <h2>CSS</h2>
+        </div>
+         <div class="caixa caixa2">
+            <h2>JavaScript</h2>
+        </div>
+         <div class="caixa caixa2">
+            <h2>front-end</h2>
+        </div>
+    </div>
+
+</body>
+
+</head>
+
+    
+      <br>
+      <br>
+    <!-- Chamada para Ação -->
+    <section class="cta" id="cta">
+        <div class="container">
+            <h2>Junte-se à Revolução da Coleta Seletiva</h2>
+            <p>Cadastre-se para receber novidades e ser um dos primeiros a usar nossa plataforma quando ela for lançada.</p>
+            <form class="cta-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Seu nome completo" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Seu melhor e-mail" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Sua cidade" required>
+                </div>
+                <button type="submit" class="btn btn-secondary">Quero Ser Avisado do Lançamento</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EcoPrime Serviços</h3>
+                    <p>Transformando a coleta seletiva através da tecnologia e da colaboração.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#destaque">Início</a></li>
+                        <li><a href="#funcionalidades">Funcionalidades</a></li>
+                        <li><a href="#como-funciona">Como Funciona</a></li>
+                        <li><a href="#depoimentos">Depoimentos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li>contato@ecoprimeserviços.com</li>
+                        <li>(48) 99854-5896 </li>
+                        <li>Palhoça, SC</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 EcoCollect. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form submission
+        document.querySelector('.cta-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Obrigado pelo seu interesse! Entraremos em contato em breve com novidades sobre o lançamento.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
